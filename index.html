@@ -11,88 +11,41 @@
 </head>
 
 <body>
-  <div class="page-container">
-    <div class="content-wrapper">
-      <div class="inner-wrapper">
+  <header id="head" class="site-header"></header>
 
-        <header class="header">
-          <a href="public/CV_Ahmed_Sfar.pdf" download="CV_Ahmed_Sfar.pdf" class="header-resume-link">
-            resume
-          </a>
-          <a href="notes.html" class="header-resume-link">
-            notes
-          </a>
-        </header>
+  <main class="main-card">
+    <section class="about-section container">
+      <p class="eyebrow">My Tech Stack</p>
+      <h1>Build your own technology.</h1>
+      <p class="lede" data-astro-cid-lcdefpme="">Projects and setup created by Ahmed Khalil Sfar.</p>
+    </section>
 
-        <div class="main-card">
+    <section class="pd-top">
+      <section class="home-section container">
+        <h2>Articles</h2>
+        <div class="grid post-grid" id="articles-container"></div>
+      </section>
 
-          <div class="top-section">
-            <div class="profile-card">
-              <div class="profile-inner">
-                <div class="pic_card_snow" id="profile-pic-container" data-hoverable>
-                  <img src="public/profile_pic.jpeg" alt="profile Pic" class="profile-pic">
-                </div>
-                <div class="profile-details">
-                  <a href="public/CV_Ahmed_Sfar.pdf" download="CV_Ahmed_Sfar.pdf">
-                    <label class="profile-name" id="profile-name" data-hoverable>Ahmed Khalil Sfar</label>
-                  </a>
-                  <div class="social-links">
-                    <a href="https://github.com/sfeedbackx" target="_blank" class="linux-git-filter">
-                      <img src="public/github.png" alt="Github Icon" class="social-icon social-icon-lg snow-filter">
-                    </a>
-                    <a href="https://www.linkedin.com/in/ahmed-khalil-sfar-a64778316" target="_blank"
-                      class="docker-filter">
-                      <img src="public/linkedin.png" alt="Linkedin Icon" class="social-icon snow-filter">
-                    </a>
-                    <a href="mailto:sfarahmed32@gmail.com" target="_blank" class="nestjs-filter">
-                      <img src="public/gmail.png" alt="Gmail Icon" class="social-icon snow-filter">
-                    </a>
-                  </div>
-                </div>
-              </div>
-            </div>
+      <section class="home-section pd-top container">
+        <h2>Recent Projects</h2>
+        <section class="grid post-grid" id="projects-container"></section>
+      </section>
+    </section>
+  </main>
 
-            <div class="about-section">
-              <div class="about-inner">
-                <h2 class="section-title about-title">About Me</h2>
-                <p class="about-text">
-                  I'm a
-                  <span class="about-highlight" id="about-cs">computer science student</span>
-                  who codes for fun.
-                </p>
-              </div>
-            </div>
-          </div>
-
-          <div class="skills-section">
-            <div class="skills-inner">
-              <h2 class="section-title">Technologies</h2>
-              <div class="skills-grid" id="skills-container"></div>
-            </div>
-          </div>
-
-          <div class="notes-section">
-            <div class="notes-inner">
-              <h2 class="section-title">Notes</h2>
-              <div class="projects-grid" id="notes-container"></div>
-            </div>
-          </div>
-
-          <div class="projects-section">
-            <div class="projects-inner">
-              <h2 class="section-title">Recent Projects</h2>
-              <div class="projects-grid" id="projects-container"></div>
-            </div>
-          </div>
-
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-main">
+        <div id="footer-social" class="footer-social">
         </div>
-
       </div>
+      <p id="footer-copy" class="footer-copy"></p>
     </div>
-  </div>
+  </footer>
 
-  <script src="notes-data.js"></script>
-  <script src="script.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/index.js"></script>
 </body>
 
 </html>

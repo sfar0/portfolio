@@ -1,23 +1,4 @@
-@font-face {
-  font-family: "PT Sans";
-  src:
-    local("PT Sans"),
-    url("/fonts/pt-sans-400.woff2") format("woff2");
-  font-style: normal;
-  font-weight: 400;
-  font-display: optional;
-}
-
-@font-face {
-  font-family: "PT Sans";
-  src:
-    local("PT Sans Bold"),
-    local("PTSans-Bold"),
-    url("/fonts/pt-sans-700.woff2") format("woff2");
-  font-style: normal;
-  font-weight: 700;
-  font-display: optional;
-}
+@import url('https://fonts.googleapis.com/css2?family=PT+Sans:ital,wght@0,400;0,700;1,400;1,700&display=swap');
 
 :root {
   --color-snow-storm-2: #ECEFF4;

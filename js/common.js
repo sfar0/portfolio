@@ -1,10 +1,10 @@
 (function() {
   const config = {
     siteName: "Elpis Archive",
-    home: "/",
-    logo: "/public/logo_home.png",
+    home: "index.html",
+    logo: "public/logo_home.png",
     // articles: "/posts/",
-    resume: "/public/CV_Ahmed_Sfar.pdf",
+    resume: "public/CV_Ahmed_Sfar.pdf",
     resumeFile: "CV_Ahmed_Sfar.pdf",
     github: "https://github.com/sfar0",
     linkedin: "https://www.linkedin.com/in/ahmed-khalil-sfar-a64778316"

@@ -1,8 +1,21 @@
 (function() {
   "use strict";
+  async function copyText(button) {
+    const codeBlock = button.parentElement.querySelector('code');
+    const codeText = codeBlock.innerText;
+    try {
+      await navigator.clipboard.writeText(codeText);
+      const originalText = button.innerText;
+      button.innerText = 'Copied!';
+      setTimeout(() => {
+        button.innerText = originalText;
+      }, 2000);
+    } catch (err) {
+      button.innerText = 'Error';
+    }
+  }
 
-  // ---- Markdown fetching & rendering (adapted from md_parser) ----
-
+  //  Markdown fetching & rendering
   async function readMarkdown(url) {
     const response = await fetch(url);
     if (!response.ok) {
@@ -75,11 +88,13 @@
 
   function processMd(markdownText, container) {
     var lines = markdownText.split("\n");
+    var lastTitle;
+    var outlineList = document.getElementById("outline");
     var i = 0;
 
     while (i < lines.length) {
       var line = lines[i];
-var fenceWithLang = new RegExp("^```");
+      var fenceWithLang = new RegExp("^```");
       if (line.match(fenceWithLang)) {
         var codeLines = [];
         i++;
@@ -89,25 +104,57 @@ var fenceWithLang = new RegExp("^```");
         }
         i++;
         var pre = document.createElement("pre");
+        pre.style = "background-color: #24292e; color: #e1e4e8; overflow-x: auto; white-space: pre-wrap; word-wrap: break-word;";
         var code = document.createElement("code");
         code.textContent = codeLines.join("\n");
         pre.appendChild(code);
+        var copybut = document.createElement("button");
+        copybut.innerText = "Copy";
+        copybut.className = "code-copy";
+        copybut.type = "button";
+        copybut.addEventListener('click', (e) => copyText(e.currentTarget));
+        pre.appendChild(copybut);
         container.appendChild(pre);
         continue;
       }
 
       if (line.match(/^#{1,6}\s/)) {
         var titleObj = check_and_parse_title(line);
-        var h = document.createElement("h" + titleObj.head_numb);
+        var level = titleObj.head_numb;
+        var h = document.createElement("h" + level);
         h.innerHTML = parseInline(titleObj.head_tit);
-        h.id = slugify(titleObj.head_tit);
+        var id = slugify(titleObj.head_tit);
+        h.id = id;
+
+        if (level === 1 || level === 2) {
+          var liEle = document.createElement("li");
+          var a = document.createElement("a");
+          a.id = "li_" + id;
+          a.href = "#" + id;
+          a.textContent = h.textContent;
+          liEle.appendChild(a);
+
+          if (level === 1) {
+            outlineList.appendChild(liEle);
+            lastTitle = liEle;
+          } else if (lastTitle) {
+            var subList = lastTitle.querySelector("ul");
+            if (!subList) {
+              subList = document.createElement("ul");
+              lastTitle.appendChild(subList);
+            }
+            subList.appendChild(liEle);
+          } else {
+            outlineList.appendChild(liEle);
+          }
+        }
+
         container.appendChild(h);
         i++;
         continue;
       }
 
       if (line.match(/^---+$/) || line.match(/^\*\*\*+$/) || line.match(/^___+$/)) {
-        container.appendChild(document.createElement("hr"));
         i++;
         continue;
       }
@@ -184,78 +231,46 @@ var fenceWithLang = new RegExp("^```");
     }
   }
 
-  // ---- Notes page wiring ----
-
   var params = new URLSearchParams(window.location.search);
   var mdFile = params.get("file");
+  const currNote = articles.filter(f => f.file === mdFile).at(0)
 
+  function renderNotteHeader(container) {
+    if (!currNote) {
+      container.innerHTML = "";
+      return;
+    }
 
-  function formatDate(dateStr) {
-    return new Date(dateStr).toLocaleDateString("en-GB", {
+    var dateStr = new Date(currNote.date).toLocaleDateString("en-GB", {
       year: "numeric", month: "short", day: "numeric"
     });
-  }
-
-  function buildNoteCard(note) {
-    var wrapper = document.createElement("div");
-    wrapper.className = "notes-card";
-    var link = document.createElement("a");
-    link.href = "notes.html?file=" + note.file;
-    link.className = "notes-card-link";
-    link.innerHTML =
-      '<div class="note-header">' +
-      '<h3 class="note-name">' + note.title + "</h3>" +
-      "</div>" +
-      '<p class="note-desc">' + note.description + "</p>" +
-      '<span class="notes-date">' + formatDate(note.date) + "</span>";
-    wrapper.appendChild(link);
-    return wrapper;
-  }
-
-  function renderGrid(container) {
-    notes.forEach(function(note) {
-      container.appendChild(buildNoteCard(note));
-    });
+    container.innerHTML = '<p class="eyebrow">Article</p> <h1>'
+      + currNote.title +
+      '</h1><p class="meta"> <time datetime='
+      + currNote.date.replace('/', '-') + '>' +
+      dateStr + '</time>';
   }
 
   function renderNote(container) {
     container.innerHTML = "";
-
-    var backLink = document.createElement("a");
-    backLink.href = "index.html";
-    backLink.className = "notes-back";
-    backLink.innerHTML = "&larr; home";
-    container.appendChild(backLink);
-
-    var backGrid = document.createElement("a");
-    backGrid.href = "notes.html";
-    backGrid.className = "notes-back";
-    backGrid.innerHTML = "&larr; all notes";
-    backGrid.style.marginLeft = "1.5rem";
-    container.appendChild(backGrid);
-
-    var article = document.createElement("article");
-    article.className = "note-content";
-    article.innerHTML = '<p class="about-text">Loading…</p>';
-    container.appendChild(article);
+    var article = document.createElement("div");
+    article.className = "article-body";
+    article.innerHTML = '<h2>Loading…</h2>';
     readMarkdown(mdFile).then(function(text) {
-      article.innerHTML = "";
-      processMd(text, article);
+      processMd(text, container);
     }).catch(function(err) {
-      article.innerHTML = '<p class="about-text">Failed to load note: ' + err + "</p>";
+      article.innerHTML = '<h2>Failed to load note: ' + err + "</h2>";
+      container.appendChild(article);
     });
   }
 
   var gridEl = document.getElementById("notes-grid");
-  var noteEl = document.getElementById("note-view");
-  var headingEl = document.getElementById("notes-heading");
-
-  if (mdFile && noteEl) {
-    if (gridEl) gridEl.style.display = "none";
-    if (headingEl) headingEl.style.display = "none";
-    noteEl.style.display = "block";
-    renderNote(noteEl);
-  } else if (gridEl) {
-    renderGrid(gridEl);
+  var postHead = document.getElementById("arct-id");
+  if (mdFile) {
+    renderNotteHeader(postHead);
+    var postThumbnail = document.getElementById('art-thum');
+    postThumbnail.className = "article-image";
+    postThumbnail.src = ASSETS + currNote.thumbnail;
+    renderNote(gridEl);
   }
 })();

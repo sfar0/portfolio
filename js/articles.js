@@ -233,44 +233,60 @@
 
   var params = new URLSearchParams(window.location.search);
   var mdFile = params.get("file");
-  const currNote = articles.filter(f => f.file === mdFile).at(0)
+  const currentArticle = articles.filter(f => f.file === mdFile).at(0);
 
-  function renderNotteHeader(container) {
-    if (!currNote) {
+  function renderArticleHeader(container) {
+    if (!currentArticle) {
       container.innerHTML = "";
       return;
     }
 
-    var dateStr = new Date(currNote.date).toLocaleDateString("en-GB", {
+    var dateStr = new Date(currentArticle.date).toLocaleDateString("en-GB", {
       year: "numeric", month: "short", day: "numeric"
     });
     container.innerHTML = '<p class="eyebrow">Article</p> <h1>'
-      + currNote.title +
+      + currentArticle.title +
       '</h1><p class="meta"> <time datetime='
-      + currNote.date.replace('/', '-') + '>' +
+      + currentArticle.date.replace('/', '-') + '>' +
       dateStr + '</time>';
   }
 
-  function renderNote(container) {
+  function renderArticle(container) {
     container.innerHTML = "";
-    var article = document.createElement("div");
-    article.className = "article-body";
-    article.innerHTML = '<h2>Loading…</h2>';
+    var loading = document.createElement("div");
+    loading.className = "article-body";
+    loading.innerHTML = '<h2>Loading…</h2>';
     readMarkdown(mdFile).then(function(text) {
       processMd(text, container);
     }).catch(function(err) {
-      article.innerHTML = '<h2>Failed to load note: ' + err + "</h2>";
-      container.appendChild(article);
+      loading.innerHTML = '<h2>Failed to load article: ' + err + "</h2>";
+      container.appendChild(loading);
     });
   }
 
-  var gridEl = document.getElementById("notes-grid");
-  var postHead = document.getElementById("arct-id");
+  function setupResponsiveToc() {
+    var tocDetails = document.querySelector("[data-responsive-toc]");
+    if (!tocDetails) return;
+    var mq = window.matchMedia("(max-width: 940px)");
+    var sync = function() {
+      tocDetails.open = !mq.matches;
+    };
+    sync();
+    if (mq.addEventListener) {
+      mq.addEventListener("change", sync);
+    } else if (mq.addListener) {
+      mq.addListener(sync);
+    }
+  }
+
+  var articleContent = document.getElementById("article-content");
+  var articleHeader = document.getElementById("article-header");
   if (mdFile) {
-    renderNotteHeader(postHead);
-    var postThumbnail = document.getElementById('art-thum');
-    postThumbnail.className = "article-image";
-    postThumbnail.src = ASSETS + currNote.thumbnail;
-    renderNote(gridEl);
+    setupResponsiveToc();
+    renderArticleHeader(articleHeader);
+    var articleThumbnail = document.getElementById('article-thumbnail');
+    articleThumbnail.className = "article-image";
+    articleThumbnail.src = ASSETS + currentArticle.thumbnail;
+    renderArticle(articleContent);
   }
 })();

@@ -1,15 +1,6 @@
 (function() {
   "use strict";
 
-  const menuButton =
-    document.querySelector("[data-menu-toggle]");
-  const menu = document.querySelector("[data-menu]");
-  menuButton?.addEventListener("click", () => {
-    const open = menuButton.getAttribute("aria-expanded") !== "true";
-    menuButton.setAttribute("aria-expanded", String(open));
-    menu?.toggleAttribute("data-open", open);
-  });
-
   function capitalizeFirstLetter(str) {
     return str.charAt(0).toUpperCase() + str.slice(1);
   }
@@ -37,32 +28,32 @@
     });
   }
 
-  var notesContainer = document.getElementById("notes-container");
-  if (notesContainer && typeof articles !== "undefined") {
-    var pinned = articles.filter(function(n) { return n.pin; });
-    pinned.forEach(function(note) {
+  var articlesContainer = document.getElementById("articles-container");
+  if (articlesContainer && typeof articles !== "undefined") {
+    var pinned = articles.filter(function(a) { return a.pin; });
+    pinned.forEach(function(article) {
       var wrapper = document.createElement("article");
       wrapper.className = "card card-link";
       var linkImage = document.createElement("img");
-      linkImage.src = ASSETS + note.thumbnail
-      linkImage.alt = note.thumbnailAlt
+      linkImage.src = ASSETS + article.thumbnail
+      linkImage.alt = article.thumbnailAlt
       var link = document.createElement("a");
-      link.href = "articles.html?file=" + note.file;
+      link.href = "articles.html?file=" + article.file;
       var divbodyCard = document.createElement('div');
       divbodyCard.className = "card-body";
-      var dateStr = new Date(note.date).toLocaleDateString("en-GB", {
+      var dateStr = new Date(article.date).toLocaleDateString("en-GB", {
         year: "numeric", month: "short", day: "numeric"
       });
       divbodyCard.innerHTML =
-        '<p class=meta>' + `<time datetime=${note.date.replace('/', '-')}>` + dateStr + '</time></p>'
+        '<p class=meta>' + `<time datetime=${article.date.replace('/', '-')}>` + dateStr + '</time></p>'
         +
-        '<h3 >' + note.title + "</h3>" +
+        '<h3 >' + article.title + "</h3>" +
         +
-        '<p>' + note.description + "</p>";
+        '<p>' + article.description + "</p>";
       link.appendChild(linkImage);
       link.appendChild(divbodyCard)
       wrapper.appendChild(link);
-      notesContainer.appendChild(wrapper);
+      articlesContainer.appendChild(wrapper);
     });
   }
 })();

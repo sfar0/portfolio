@@ -1,4 +1,33 @@
-**Kernel-based Virtual Machine (KVM)** is an open source [virtualization](https://www.redhat.com/en/topics/virtualization/what-is-virtualization) technology for Linux® operating systems. With KVM, Linux can function as a [hypervisor](https://www.redhat.com/en/topics/virtualization/what-is-a-hypervisor) that runs multiple, isolated [virtual machines (VMs)](https://www.redhat.com/en/topics/virtualization/what-is-a-virtual-machine).
+Creating a home lab is one of my favorite projects I've worked on.
+
+This guide is my own setup, which I built using the hardware available to me.
+
+# My Spec
+ + Laptop:
+	 + **CPU**: i3-8th gen (up to 3.4 GHz).
+	 + **RAM**: 8GB.
+	 + **Storage**: 256G SSD.
+
+
+# Infrastructure
+
+Because I want to have a security lab, I opted to install a Type 1 hypervisor instead of
+installing a server (Debian server) directly onto my laptop.
+
+*Note:* From now on, I will refer to my laptop as a server.
+
+## Proxmox
+
+Proxmox VE is an open-source, Type 1 hypervisor based on Debian GNU/Linux. It provides a unified
+interface for managing **KVM virtual machines**.
+
+- **Kernel-based Virtual Machine (KVM)** is an open source
+  [virtualization](https://www.redhat.com/en/topics/virtualization/what-is-virtualization)
+  technology for Linux® operating systems. With KVM, Linux can function as a
+  [hypervisor](https://www.redhat.com/en/topics/virtualization/what-is-a-hypervisor) that runs
+  multiple, isolated [virtual machines
+  (VMs)](https://www.redhat.com/en/topics/virtualization/what-is-a-virtual-machine).
+
 # Other Requirements
 
 - USB flash drive (8 GB or larger).
